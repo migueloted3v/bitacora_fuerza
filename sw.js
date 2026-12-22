@@ -1,7 +1,7 @@
 /* Bitácora de Fuerza — service worker
    Sube el número de VERSION cada vez que cambies index.html,
    así el celular descarta el caché viejo y trae la versión nueva. */
-const VERSION = "v1";
+const VERSION = "v3";
 const CACHE = "fuerza-" + VERSION;
 
 const ARCHIVOS = [

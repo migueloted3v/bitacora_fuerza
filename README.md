@@ -29,9 +29,15 @@ La app respeta esta lógica en lugar de reemplazarla por una plantilla genérica
 
 **Registro por serie.** Peso, repeticiones logradas y esfuerzo percibido en cada vuelta. Los botones *Lo hice* y *No pude* arrastran automáticamente los ejercicios pendientes a la siguiente sesión.
 
-**Progresión.** Volumen total en toneladas por sesión, gráfica de las últimas doce y mejores pesos por ejercicio.
+**La vez pasada.** Cada ejercicio muestra el peso y las repeticiones de la última sesión, que también aparecen como guía en las casillas. El botón *Usar lo mismo* las copia de un toque.
 
-**Cronómetro de descanso.** Botón flotante de 30, 60 y 90 segundos con vibración al terminar, pensado para los descansos entre vueltas y para los finishers.
+**Sugerencia de carga.** Si la vez pasada cumpliste las repeticiones meta y marcaste el esfuerzo como *Fácil* o *Bien*, la app propone subir 2.5 kg por serie y el botón *Usar +2.5 kg* lo rellena.
+
+**Progresión.** Volumen total en toneladas por sesión, gráfica de las últimas doce y mejores pesos por ejercicio. Al tocar un ejercicio se abre la línea de su mejor peso en el tiempo.
+
+**Cronómetro de descanso.** Botón flotante de 30, 60 y 90 segundos, pensado para los descansos entre vueltas y para los finishers. Cuenta contra la hora de término, así que no se atrasa si bloqueas el celular, y avisa con un pitido (y vibración en Android).
+
+**Pantalla encendida.** Mientras estás en la pestaña Sesión, la app le pide al celular que no apague la pantalla (iOS reciente y Android).
 
 **Nutrición.** Macros calculados con Mifflin-St Jeor según sexo, edad, peso y estatura, con tres objetivos (recomposición, mantenimiento, volumen) y un día de comidas de ejemplo.
 
@@ -129,7 +135,7 @@ No hay backend, no hay cuentas, no hay analítica. Todo se guarda en el `localSt
 - Abrir la app en otro celular la muestra en blanco.
 - Borrar los datos del navegador o desinstalar la app borra el historial.
 
-El botón **Descargar respaldo** de la pestaña Plan exporta un `.json` con el historial completo del perfil activo. Conviene usarlo de vez en cuando.
+En la pestaña Plan, **Guardar respaldo** genera un `.json` con todo lo que guarda la app (los dos perfiles y sus datos corporales). En el iPhone abre el menú de compartir para mandarlo a Archivos, iCloud o WhatsApp. **Restaurar un respaldo** carga ese archivo y reemplaza los datos actuales; también acepta los respaldos del formato anterior, de un solo perfil. Si el celular no puede guardar algo, la app avisa con un mensaje arriba.
 
 ---
 
@@ -138,7 +144,7 @@ El botón **Descargar respaldo** de la pestaña Plan exporta un `.json` con el h
 Al cambiar `index.html`, incrementa la versión en `sw.js`:
 
 ```js
-const VERSION = "v2";   // antes "v1"
+const VERSION = "v4";   // antes "v3"
 ```
 
 Sin ese cambio, los dispositivos que ya tienen la app instalada siguen sirviendo la copia en caché y el cambio parece no haberse subido.
@@ -147,10 +153,7 @@ Sin ese cambio, los dispositivos que ya tienen la app instalada siguen sirviendo
 
 ## Pendientes
 
-- Sugerencia automática de carga inicial a partir del historial del ejercicio
 - Sustituciones cuando el aparato está ocupado
-- Exportación conjunta de ambos perfiles en un solo archivo
-- Gráfica de progresión por ejercicio, no solo volumen total
 
 ---
 
